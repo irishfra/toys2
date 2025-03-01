@@ -1,16 +1,25 @@
 const express = require("express");
 const app = express();
 
+app.set('view engine', 'ejs');
+
 app.get("/",  (req, res) => {
-    const toy = { name: "snot", 
-                  toy_type: "puppet", 
-                  colour: "pink and white", 
-                 };
-    
-    res.send(`<h2>My Toys</h2>
+     const toy = { name: "snot", 
+                 toy_type: "puppet", 
+                 colour: "pink and white", 
+                };
+     
+                res.render("index");
+
+
+     res.send(`<h2>My QUB Toys</h2>
                 <p>
                  My toy is called ${toy.name} and it's a ${toy.toy_type}.
-                </p>`);
+              </p>`);
+ });
+
+ app.get("/toys",  (req, res) => {
+     res.render("list");
 });
 
 app.listen(3000, (err)=>{
