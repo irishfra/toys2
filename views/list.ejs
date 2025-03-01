@@ -1,34 +1,30 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Toys</title>
     <link rel="stylesheet" href="mystyles.css">
-  </head>
-<body>
-    <header>
-        <div class="title">List of toys</div>
-    </header>
-    
-    <main>
-        <div class="grid-row">
-          <div class="grid-item">
-            This is an toy 1
-          </div>
-          <div class="grid-item">
-            This is an toy 2
-          </div>
-          <div class="grid-item">
-            This is an toy 3
-          </div>
-          <div class="grid-item">
-            This is an toy 4
-          </div>
-        </div>
-      </main>
+</head>
 
-      <%- include('footer') %>
+<body>
+ 
+<%- include('header') %>
+<main>
+  <div class="grid-row">
+    <% toyData.forEach((toy)=> { %>
+     <div class="grid-item">
+        <%= toy.title.slice(0, 30) %>
+        <div class="b">
+          <a href="#" target="_blank">buy</a>
+        </div>
+     </div>
+    <% }) %>
+  </div>
+</main>
+<%- include('footer') %>
 
 </body>
+
 </html>
